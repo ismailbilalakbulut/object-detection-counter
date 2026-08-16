@@ -1,0 +1,107 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  /* min-width: 0 olmadan flex/grid öğesi min-content'in altına inemez ve taşar. */
+  min-width: 0;
+  max-width: 100%;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.heading {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.downloadButton {
+  font: inherit;
+  font-size: 0.8rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.downloadButton:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+/*
+ * Yükseklik İÇERİĞE göre belirlenir: alan, görselin tam yüksekliğinde olur ve
+ * altında/üstünde boşluk bırakmaz. Bu yüzden buraya `flex: 1` veya sabit bir
+ * `min-height` VERMEYİN — ikisi de görselden artan boş alan yaratır.
+ * Yatayda ortalama ve tam genişlik korunur.
+ */
+.canvasArea {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface-inset);
+  /* Görsel hiçbir koşulda bu kutunun dışına taşmasın. */
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+/*
+ * Canvas'ın dahili çözünürlüğü (width/height attribute'ları) görselin kendi
+ * boyutundadır; ekranda kapladığı yer buradan belirlenir. height: auto en-boy
+ * oranını korur, bbox'lar canvas koordinat uzayında çizildiği için orantı bozulmaz.
+ */
+/*
+ * KOORDİNAT HİZASI İÇİN KRİTİK: yalnızca `width` verilir, `height: auto` en-boy
+ * oranını bitmap'ten devralır. Böylece elementin ekrandaki oranı canvas'ın
+ * dahili oranına DAİMA eşit olur ve tarayıcı bitmap'i tek bir düzgün katsayıyla
+ * ölçekler — kutular görselle birlikte ölçeklendiği için kayma imkânsızdır.
+ *
+ * Buraya `max-height` EKLEMEYİN: sınır devreye girdiğinde element kutusunun
+ * oranı bitmap oranından ayrışır, object-fit görseli kutunun içinde daraltıp
+ * yanlarda boşluk bırakır ve etiket yazıları okunmaz hale gelir.
+ */
+.canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
+  backdrop-filter: blur(1.5px);
+}
+
+/*
+ * Yer tutucu yüksekliği burada durur (alanda değil): görsel yokken kutu makul
+ * bir boy alır, görsel varken alana fazladan yükseklik eklemez.
+ */
+.empty {
+  margin: 0;
+  padding: 2rem 1rem;
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--text-faint);
+}

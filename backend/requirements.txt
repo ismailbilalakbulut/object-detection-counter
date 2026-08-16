@@ -1,0 +1,16 @@
+# Akıllı Nesne Tespit & Sayım Aracı - backend bağımlılıkları
+# Kurulum:  pip install -r requirements.txt
+
+fastapi==0.141.1
+uvicorn[standard]==0.52.3
+python-multipart==0.0.32
+pydantic==2.13.4
+pydantic-settings==2.15.0
+
+# Model / görüntü işleme
+ultralytics==8.4.120
+pillow==12.3.0
+
+# Not: ultralytics, torch + torchvision'ı otomatik olarak beraberinde kurar.
+# GPU kullanmak isterseniz torch'u önce CUDA build'i ile kurun:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124

@@ -1,0 +1,23 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# Model ağırlıkları (ilk çalıştırmada otomatik iner)
+backend/models/
+*.pt
+
+# Ortam dosyaları
+.env
+!.env.example
+
+# Node / Vite
+node_modules/
+dist/
+*.local
+
+# Editör / işletim sistemi
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store
